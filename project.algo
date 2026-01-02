@@ -1,0 +1,98 @@
+// ======================================================
+// Problem 1: Sum of Distinct Elements Using Arrays
+// ======================================================
+// Instruction: Solution must use arrays
+// Instruction: Initialize sum = 0
+// Instruction: Compare each element of Set1 with Set2; if not present, add to sum
+// Instruction: Do the vice versa for Set2 against Set1
+
+procedure sumDistinct(Set1[], Set2[], n1, n2)
+    sum ← 0   // Instruction: sum initialized to 0
+
+    // Check elements of Set1 not in Set2
+    for i ← 0 to n1-1 do
+        found ← false
+        for j ← 0 to n2-1 do
+            if Set1[i] = Set2[j] then
+                found ← true
+        if found = false then
+            sum ← sum + Set1[i]
+
+    // Check elements of Set2 not in Set1
+    for i ← 0 to n2-1 do
+        found ← false
+        for j ← 0 to n1-1 do
+            if Set2[i] = Set1[j] then
+                found ← true
+        if found = false then
+            sum ← sum + Set2[i]
+
+    print "Sum of distinct elements = ", sum
+end procedure
+
+// ---------- Sample Run for Problem 1 ----------
+Set1 = [3, 1, 7, 9]
+Set2 = [2, 4, 1, 9, 3]
+n1 = 4, n2 = 5
+
+call sumDistinct(Set1, Set2, n1, n2)
+// Output: Sum of distinct elements = 13
+// Distinct elements are [7, 2, 4]
+
+
+// ======================================================
+// Problem 2: Dot Product and Orthogonality
+// ======================================================
+// Instruction: Use arrays for vectors
+// Instruction: Use nested loops
+// Instruction: Use different types of passing parameters (procedure vs function)
+
+// ---------- Part A: Dot Product Procedure ----------
+procedure dot_product(v1[], v2[], n, ps)
+    ps ← 0
+    for i ← 0 to n-1 do   // Instruction: nested loop over vector elements
+        ps ← ps + v1[i] * v2[i]
+end procedure
+
+
+// ---------- Part B: Orthogonality Check Using Procedure ----------
+procedure check_orthogonal(vectors1[][], vectors2[][], n, size)
+    for k ← 0 to n-1 do   // Instruction: loop over pairs of vectors
+        call dot_product(vectors1[k], vectors2[k], size, ps)
+        if ps = 0 then
+            print "Vectors", k, "are orthogonal"
+        else
+            print "Vectors", k, "are not orthogonal"
+end procedure
+
+
+// ---------- Part C: Dot Product Function Version ----------
+function dot_product(v1[], v2[], n)
+    ps ← 0
+    for i ← 0 to n-1 do
+        ps ← ps + v1[i] * v2[i]
+    return ps
+end function
+
+
+// ---------- Part D: Orthogonality Check Using Function ----------
+procedure check_orthogonal(vectors1[][], vectors2[][], n, size)
+    for k ← 0 to n-1 do
+        ps ← dot_product(vectors1[k], vectors2[k], size)
+        if ps = 0 then
+            print "Vectors", k, "are orthogonal"
+        else
+            print "Vectors", k, "are not orthogonal"
+end procedure
+
+
+// ---------- Sample Run for Problem 2 ----------
+vectors1 = [[1, 2], [3, 0]]
+vectors2 = [[-2, 1], [0, 4]]
+n = 2, size = 2
+
+call check_orthogonal(vectors1, vectors2, n, size)
+
+// Output:
+// Vectors 0 are orthogonal   (dot product = 1*(-2) + 2*1 = 0)
+// Vectors 1 are orthogonal   (dot product = 3*0 + 0*4 = 0)
